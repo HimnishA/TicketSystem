@@ -1,0 +1,31 @@
+<h1>Tickets</h1>
+
+<table *ngIf="tickets && tickets.length > 0; else noData" border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Short Description</th>
+      <th>Description</th>
+      <th>Created Date</th>
+      <th>Severity</th>
+      <th>Target Date</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let t of tickets">
+      <td>{{ t.id }}</td>
+      <td>{{ t.shortDescription }}</td>
+      <td>{{ t.description }}</td>
+      <td>{{ t.createdDate | date:'MMM d, y' }}</td>
+      <td>{{ t.severity }}</td>
+      <td>{{ t.targetDate ? (t.targetDate | date:'MMM d, y') : '-' }}</td>
+      <td>{{ t.status }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #noData>
+  <p>No tickets found.</p>
+</ng-template>
